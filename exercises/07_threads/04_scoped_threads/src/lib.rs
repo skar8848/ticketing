@@ -3,7 +3,15 @@
 //  Don't perform any heap allocation. Don't leak any memory.
 
 pub fn sum(v: Vec<i32>) -> i32 {
-    todo!()
+    let mid = v.len() / 2;
+    let (first_half, second_half) = v.split_at(mid);
+
+    std::thread::scope(|s| {
+        let handle1 = s.spawn(move || first_half.iter().sum::<i32>());
+        let handle2 = s.spawn(move || second_half.iter().sum::<i32>());
+
+        handle1.join().unwrap() + handle2.join().unwrap()
+    })
 }
 
 #[cfg(test)]
