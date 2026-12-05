@@ -371,6 +371,7 @@ version = "0.1.0"
 name = "outro_08"
 version = "0.1.0"
 dependencies = [
+ "anyhow",
  "tokio",
 ]
 

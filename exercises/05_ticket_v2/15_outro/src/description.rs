@@ -14,7 +14,9 @@ impl Display for DescriptionError {
     fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
         match self {
             DescriptionError::Empty => write!(f, "The description cannot be empty"),
-            DescriptionError::TooLong => write!(f, "The description cannot be longer than 500 bytes"),
+            DescriptionError::TooLong => {
+                write!(f, "The description cannot be longer than 500 bytes")
+            }
         }
     }
 }
